@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags SEO -->
+    <title>Migliori Aforismi e Citazioni - Raccolta per Riflettere sulla Vita</title>
+    <meta name="description" content="Scopri una raccolta curata delle più belle citazioni e aforismi di sempre. Frasi brevi di Einstein, Wilde, Twain e altri autori per riflettere sulla vita.">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Migliori Aforismi e Citazioni - Frasi per Riflettere">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.MiglioriAforismiCitazioni.org">
+    <meta property="og:description" content="Raccolta delle migliori citazioni e aforismi: frasi brevi ma dense di significato che fanno riflettere sulla vita.">
+    <!-- <meta property="og:image" content="https://tuosito.it/logo-aforismi.jpg"> -->
+    
+    <!-- Font Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome per icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset e Stili Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Merriweather', serif;
+            line-height: 1.8;
+            color: #333;
+            background-color: #f8f5f0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f5f0"/><path d="M0,50 Q25,40 50,50 T100,50 L100,100 L0,100 Z" fill="%23f0ebe1" opacity="0.3"/></svg>');
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header e Navigazione */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        /* Categorie */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .category-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Contenitore principale */
+        .container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0ebe1;
+        }
+        
+        .authors-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .authors-list li {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .authors-list li:hover {
+            background: #f5f5f5;
+        }
+        
+        .authors-list li.active {
+            background: #e8f4fc;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        /* Contenuto citazioni */
+        .quotes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .quotes-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Singola citazione */
+        .quote-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .quote-card::before {
+            content: "“";
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 5rem;
+            color: #f0ebe1;
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            z-index: 0;
+        }
+        
+        .quote-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #444;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+        
+        .author {
+            text-align: right;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1rem;
+            padding-top: 15px;
+            border-top: 1px solid #f0ebe1;
+        }
+        
+        .author::before {
+            content: "— ";
+        }
+        
+        /* Bottoni azione */
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            background: #f8f5f0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            background: #e8e2d6;
+        }
+        
+        .copy-btn:hover {
+            background: #e1f5fe;
+            color: #0277bd;
+        }
+        
+        .share-btn:hover {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        /* Categorie colorate */
+        .quote-card[data-category="vita"] { border-left: 5px solid #4a6491; }
+        .quote-card[data-category="saggezza"] { border-left: 5px solid #2e7d32; }
+        .quote-card[data-category="umorismo"] { border-left: 5px solid #ff8f00; }
+        .quote-card[data-category="riflessione"] { border-left: 5px solid #6a1b9a; }
+        .quote-card[data-category="successo"] { border-left: 5px solid #0277bd; }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: #b0bec5;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        /* Messaggi */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2e7d32;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Pulsante citazione casuale */
+        .random-quote-btn {
+            display: block;
+            width: 100%;
+            background: #4a6491;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        
+        .random-quote-btn:hover {
+            background: #3a5481;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Migliori Aforismi & Citazioni</h1>
+        <p class="tagline">Una raccolta curata di frasi brevi ma dense di significato, che fanno riflettere profondamente sulla vita</p>
+        
+        <!-- Categorie -->
+        <div class="categories">
+            <button class="category-btn active" data-category="tutte">Tutte</button>
+            <button class="category-btn" data-category="vita">Vita</button>
+            <button class="category-btn" data-category="saggezza">Saggezza</button>
+            <button class="category-btn" data-category="umorismo">Umorismo</button>
+            <button class="category-btn" data-category="riflessione">Riflessione</button>
+            <button class="category-btn" data-category="successo">Successo</button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3><i class="fas fa-user-circle"></i> Autori</h3>
+            <ul class="authors-list">
+                <li class="active" data-author="tutti">Tutti gli autori</li>
+                <li data-author="albert-einstein">Albert Einstein</li>
+                <li data-author="oscar-wilde">Oscar Wilde</li>
+                <li data-author="mark-twain">Mark Twain</li>
+                <li data-author="confucio">Confucio</li>
+                <li data-author="henri-bergson">Henri Bergson</li>
+                <li data-author="ernest-hemingway">Ernest Hemingway</li>
+                <li data-author="dolly-parton">Dolly Parton</li>
+                <li data-author="martin-luther-king">Martin Luther King</li>
+                <li data-author="altro">Altri autori</li>
+            </ul>
+            
+            <h3><i class="fas fa-star"></i> Funzioni</h3>
+            <button class="random-quote-btn" id="randomQuote">
+                <i class="fas fa-random"></i> Citazione Casuale
+            </button>
+            
+            <div style="margin-top: 30px; padding: 15px; background: #f8f5f0; border-radius: 5px;">
+                <p style="font-size: 0.9rem; margin-bottom: 10px;"><strong>Consiglio del giorno:</strong></p>
+                <p style="font-size: 0.85rem; font-style: italic;">"Condividi le citazioni che ti ispirano. Potrebbero essere proprio ciò di cui qualcuno ha bisogno oggi."</p>
+            </div>
+        </aside>
+        
+        <!-- Contenuto principale - Citazioni -->
+        <main>
+            <div class="quotes-container" id="quotesContainer">
+                <!-- Le citazioni saranno inserite qui via JavaScript -->
+            </div>
+            
+            <!-- Pulsante per caricare più citazioni -->
+            <div style="text-align: center; margin: 40px 0;">
+                <button id="loadMore" style="padding: 12px 30px; background: #4a6491; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem;">
+                    <i class="fas fa-plus"></i> Carica altre citazioni
+                </button>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Raccolta delle più belle citazioni e aforismi della letteratura mondiale</p>
+        <div class="footer-links">
+            <a href="#">Chi siamo</a>
+            <a href="#">Contatti</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Condividi il sito</a>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+            Fonti: frasicelebri.it · frasimania.it · aforisticamente.com
+        </p>
+        <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">
+            © 2023 MiglioriAforismiCitazioni.org - Tutti i diritti riservati
+        </p>
+    </footer>
+    
+    <!-- Messaggio toast -->
+    <div class="toast" id="toast">Citazione copiata negli appunti!</div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Database delle citazioni
+        const quotes = [
+            {
+                text: "Sai che stai invecchiando quando le candeline costano più della torta.",
+                author: "Bob Hope",
+                category: "umorismo",
+                authorSlug: "altro"
+            },
+            {
+                text: "Il segreto della creatività è saper nascondere le proprie fonti.",
+                author: "Albert Einstein",
+                category: "riflessione",
+                authorSlug: "albert-einstein"
+            },
+            {
+                text: "Ho provato, ho fallito. Non importa, riproverò. Fallirò meglio.",
+                author: "Samuel Beckett",
+                category: "successo",
+                authorSlug: "altro"
+            },
+            {
+                text: "Fai quello che puoi con quello che hai, nel posto in cui sei.",
+                author: "Theodore Roosevelt",
+                category: "vita",
+                authorSlug: "altro"
+            },
+            {
+                text: "A volte non ottenere ciò che si vuole è un colpo di fortuna incredibile.",
+                author: "Dalai Lama",
+                category: "saggezza",
+                authorSlug: "altro"
+            },
+            {
+                text: "Ci sarà sempre una penna per scrivere il futuro, ma non ci sarà mai una gomma per cancellare il passato.",
+                author: "Albert Einstein",
+                category: "riflessione",
+                authorSlug: "albert-einstein"
+            },
+            {
+                text: "Esperienza è il nome che ciascuno dà ai propri errori.",
+                author: "Oscar Wilde",
+                category: "saggezza",
+                authorSlug: "oscar-wilde"
+            },
+            {
+                text: "Coraggio, il meglio è passato.",
+                author: "Ennio Flaiano",
+                category: "umorismo",
+                authorSlug: "altro"
+            },
+            {
+                text: "La fortuna è cieca, ma la sfortuna ci vede benissimo.",
+                author: "Roberto Freak Antoni",
+                category: "umorismo",
+                authorSlug: "altro"
+            },
+            {
+                text: "La mia libertà finisce dove comincia la vostra.",
+                author: "Martin Luther King",
+                category: "riflessione",
+                authorSlug: "martin-luther-king"
+            },
+            {
+                text: "Quanto più grande l'ostacolo, tanta più gloria nel superarlo.",
+                author: "Molière",
+                category: "successo",
+                authorSlug: "altro"
+            },
+            {
+                text: "Dà a ogni giornata la possibilità di essere la più bella della tua vita.",
+                author: "Mark Twain",
+                category: "vita",
+                authorSlug: "mark-twain"
+            },
+            {
+                text: "Anche un orologio fermo segna l'ora giusta due volte al giorno.",
+                author: "Hermann Hesse",
+                category: "saggezza",
+                authorSlug: "altro"
+            },
+            {
+                text: "Al giorno d'oggi la gente conosce il prezzo di tutto e il valore di niente.",
+                author: "Oscar Wilde",
+                category: "riflessione",
+                authorSlug: "oscar-wilde"
+            },
+            {
+                text: "Chiunque potrebbe sopportare un dolore, tranne chi ce l'ha.",
+                author: "William Shakespeare",
+                category: "riflessione",
+                authorSlug: "altro"
+            },
+            {
+                text: "Tra vent'anni non sarete delusi delle cose che avrete fatto, ma di quelle che non avrete fatto.",
+                author: "Mark Twain",
+                category: "vita",
+                authorSlug: "mark-twain"
+            },
+            {
+                text: "Non dovremmo preoccuparci di aver vissuto a lungo, ma di aver vissuto abbastanza.",
+                author: "Lucio Anneo Seneca",
+                category: "vita",
+                authorSlug: "altro"
+            },
+            {
+                text: "Chi può, fa. Chi non può, insegna.",
+                author: "George Bernard Shaw",
+                category: "umorismo",
+                authorSlug: "altro"
+            },
+            {
+                text: "Le tempeste fanno sì che gli alberi mettano radici più profonde.",
+                author: "Dolly Parton",
+                category: "successo",
+                authorSlug: "dolly-parton"
+            },
+            {
+                text: "Se le formiche si mettono d'accordo, possono spostare un elefante.",
+                author: "Proverbio africano",
+                category: "saggezza",
+                authorSlug: "altro"
+            },
+            {
+                text: "L'esperienza è il tipo di insegnante più difficile, prima ti fa l'esame e poi ti spiega la lezione.",
+                author: "Oscar Wilde",
+                category: "saggezza",
+                authorSlug: "oscar-wilde"
+            },
+            {
+                text: "Esistere significa cambiare, cambiare significa maturare, maturare significa continuare a creare se stessi incessantemente.",
+                author: "Henri Louis Bergson",
+                category: "riflessione",
+                authorSlug: "henri-bergson"
+            },
+            {
+                text: "È meglio tenere la bocca chiusa e lasciare che le persone pensino che sei uno sciocco piuttosto che aprirla e togliere ogni dubbio.",
+                author: "Mark Twain",
+                category: "saggezza",
+                authorSlug: "mark-twain"
+            },
+            {
+                text: "Colui che chiede è stupido per un minuto, colui che non chiede è stupido per tutta la vita.",
+                author: "Confucio",
+                category: "saggezza",
+                authorSlug: "confucio"
+            },
+            {
+                text: "Perdona i tuoi nemici, ma non dimenticare mai i loro nomi.",
+                author: "John Fitzgerald Kennedy",
+                category: "riflessione",
+                authorSlug: "altro"
+            },
+            {
+                text: "Cadendo, la goccia scava la pietra, non per la sua forza, ma per la sua costanza.",
+                author: "Lucrezio",
+                category: "successo",
+                authorSlug: "altro"
+            },
+            {
+                text: "Se non posso fare grandi cose, posso fare piccole cose in un modo fantastico.",
+                author: "Martin Luther King Jr",
+                category: "successo",
+                authorSlug: "martin-luther-king"
+            },
+            {
+                text: "Non c'è nulla di nobile nell'essere superiore a qualcun altro. La vera nobiltà è essere superiore a chi eravamo ieri.",
+                author: "Ernest Hemingway",
+                category: "successo",
+                authorSlug: "ernest-hemingway"
+            },
+            {
+                text: "Conta quello che si fa, non quello che si dice.",
+                author: "Cesare Pavese",
+                category: "vita",
+                authorSlug: "altro"
+            },
+            {
+                text: "Sapere è potere.",
+                author: "Francesco Bacone",
+                category: "saggezza",
+                authorSlug: "altro"
+            }
+        ];
+
+        // Variabili globali
+        let currentCategory = 'tutte';
+        let currentAuthor = 'tutti';
+        let visibleQuotes = 10;
+
+        // Inizializzazione
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuotes();
+            setupEventListeners();
+        });
+
+        // Renderizza le citazioni
+        function renderQuotes() {
+            const container = document.getElementById('quotesContainer');
+            container.innerHTML = '';
+            
+            // Filtra le citazioni
+            const filteredQuotes = quotes.filter(quote => {
+                const categoryMatch = currentCategory === 'tutte' || quote.category === currentCategory;
+                const authorMatch = currentAuthor === 'tutti' || quote.authorSlug === currentAuthor;
+                return categoryMatch && authorMatch;
+            });
+            
+            // Mostra solo le prime 'visibleQuotes'
+            const quotesToShow = filteredQuotes.slice(0, visibleQuotes);
+            
+            // Renderizza ogni citazione
+            quotesToShow.forEach(quote => {
+                const quoteCard = document.createElement('div');
+                quoteCard.className = 'quote-card';
+                quoteCard.setAttribute('data-category', quote.category);
+                quoteCard.setAttribute('data-author', quote.authorSlug);
+                
+                quoteCard.innerHTML = `
+                    <div class="quote-text">${quote.text}</div>
+                    <div class="author">${quote.author}</div>
+                    <div class="actions">
+                        <button class="action-btn copy-btn" onclick="copyQuote('${quote.text.replace(/'/g, "\\'")} - ${quote.author}')">
+                            <i class="far fa-copy"></i> Copia
+                        </button>
+                        <button class="action-btn share-btn" onclick="shareQuote('${quote.text.replace(/'/g, "\\'")}', '${quote.author}')">
+                            <i class="fas fa-share-alt"></i> Condividi
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(quoteCard);
+            });
+            
+            // Mostra/nascondi pulsante "Carica altre"
+            const loadMoreBtn = document.getElementById('loadMore');
+            if (filteredQuotes.length <= visibleQuotes) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-block';
+            }
+        }
+
+        // Imposta gli event listener
+        function setupEventListeners() {
+            // Filtri per categoria
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Rimuovi classe active da tutti i pulsanti
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    // Aggiungi classe active al pulsante cliccato
+                    this.classList.add('active');
+                    
+                    // Imposta la categoria corrente
+                    currentCategory = this.getAttribute('data-category');
+                    visibleQuotes = 10; // Resetta il contatore
+                    renderQuotes();
+                });
+            });
+            
+            // Filtri per autore
+            document.querySelectorAll('.authors-list li').forEach(item => {
+                item.addEventListener('click', function() {
+                    // Rimuovi classe active da tutti gli elementi
+                    document.querySelectorAll('.authors-list li').forEach(i => i.classList.remove('active'));
+                    // Aggiungi classe active all'elemento cliccato
+                    this.classList.add('active');
+                    
+                    // Imposta l'autore corrente
+                    currentAuthor = this.getAttribute('data-author');
+                    visibleQuotes = 10; // Resetta il contatore
+                    renderQuotes();
+                });
+            });
+            
+            // Pulsante "Carica altre citazioni"
+            document.getElementById('loadMore').addEventListener('click', function() {
+                visibleQuotes += 10;
+                renderQuotes();
+            });
+            
+            // Pulsante "Citazione Casuale"
+            document.getElementById('randomQuote').addEventListener('click', showRandomQuote);
+        }
+
+        // Mostra una citazione casuale
+        function showRandomQuote() {
+            const filteredQuotes = quotes.filter(quote => {
+                const categoryMatch = currentCategory === 'tutte' || quote.category === currentCategory;
+                const authorMatch = currentAuthor === 'tutti' || quote.authorSlug === currentAuthor;
+                return categoryMatch && authorMatch;
+            });
+            
+            if (filteredQuotes.length === 0) return;
+            
+            const randomIndex = Math.floor(Math.random() * filteredQuotes.length);
+            const randomQuote = filteredQuotes[randomIndex];
+            
+            // Crea una modale per la citazione casuale
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; padding: 40px; border-radius: 10px; max-width: 600px; width: 90%; position: relative;">
+                    <button onclick="this.parentElement.parentElement.remove()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 1.5rem; cursor: pointer;">×</button>
+                    <div style="font-size: 1.4rem; font-style: italic; margin-bottom: 25px; color: #444;">${randomQuote.text}</div>
+                    <div style="text-align: right; font-weight: bold; color: #2c3e50; font-size: 1.1rem;">— ${randomQuote.author}</div>
+                    <div style="margin-top: 30px; display: flex; gap: 10px;">
+                        <button onclick="copyQuote('${randomQuote.text.replace(/'/g, "\\'")} - ${randomQuote.author}'); this.parentElement.parentElement.remove();" style="padding: 10px 20px; background: #4a6491; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="far fa-copy"></i> Copia
+                        </button>
+                        <button onclick="shareQuote('${randomQuote.text.replace(/'/g, "\\'")}', '${randomQuote.author}')" style="padding: 10px 20px; background: #2e7d32; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-share-alt"></i> Condividi
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Copia la citazione negli appunti
+        function copyQuote(text) {
+            navigator.clipboard.writeText(text)
+                .then(() => {
+                    showToast('Citazione copiata negli appunti!');
+                })
+                .catch(err => {
+                    console.error('Errore nella copia: ', err);
+                    // Fallback per browser più vecchi
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    showToast('Citazione copiata negli appunti!');
+                });
+        }
+
+        // Condivide la citazione
+        function shareQuote(text, author) {
+            const shareText = `${text} - ${author}`;
+            const shareUrl = window.location.href;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Citazione Condivisa',
+                    text: shareText,
+                    url: shareUrl,
+                });
+            } else {
+                // Fallback per browser che non supportano Web Share API
+                const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`;
+                window.open(twitterUrl, '_blank');
+            }
+        }
+
+        // Mostra il messaggio toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
